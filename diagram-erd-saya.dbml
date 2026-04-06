@@ -1,0 +1,64 @@
+Table pengguna {
+  id int [pk]
+  nama varchar
+  email varchar
+  password varchar
+  peran varchar
+  dibuat_pada timestamp
+  diperbarui_pada timestamp
+}
+
+Table mahasiswa {
+    id int [pk]
+    pengguna_id int [ref: > pengguna.id]
+    nim varchar
+    program_studi varchar
+    angkatan int
+}
+
+Table dosen {
+    id int [pk]
+    pengguna_id int [ref: > pengguna.id]
+    nidn varchar
+    departemen varchar
+}
+
+Table mata_kuliah {
+    id int [pk]
+    kode varchar
+    nama varchar
+    sks int  
+}
+
+Table kelas {
+  id int [pk]
+  mata_kuliah_id int [ref: > mata_kuliah.id]
+  dosen_id int [ref: > dosen.id]
+  nama_kelas varchar 
+  semester  varchar
+  tahun_akademik varchar
+}
+
+Table peserta_kelas {
+  id int [pk]
+  mahasiswa_id int [ref: > mahasiswa.id]
+  kelas_id int [ref: > kelas.id]
+}
+
+Table sesi_absensi {
+  id int [pk]
+  kelas_id int [ref: > kelas.id]
+  pertemuan_ke int
+  topik varchar
+  tanggal date
+  jam_mulai time
+  jam_selesai time
+}
+
+Table absensi {
+  id int [pk]
+  sesi_id int [ref: > sesi_absensi.id]
+  mahasiswa_id int [ref: > mahasiswa.id]
+  status varchar
+  waktu_absen timestamp
+}
